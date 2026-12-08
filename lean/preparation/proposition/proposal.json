@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "the exponent $k$ is fixed in each instance.",
+      "id": "powers",
+      "lean_fragment": "Set.range (fun m : ℕ => (m : ℤ) ^ k)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the addition map $A\\times B\\to\\mathbb{Z}$ is injective.",
+      "id": "directness",
+      "lean_fragment": "Function.Injective (fun p : A × B => (p.1 : ℤ) + (p.2 : ℤ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "maximal under inclusion among the sets",
+      "id": "maximality",
+      "lean_fragment": "direct A B ∧ ∀ C : Set ℤ, B ⊆ C → direct A C → C ⊆ B",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The lower subindex is the infimum",
+      "id": "lower-index",
+      "lean_fragment": "sInf {c | ∃ B : Set ℤ, rightSubfactor A B ∧ Cardinal.mk B = c}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Determine the lower subindex",
+      "id": "case-values",
+      "lean_fragment": "if k = 1 then 1 else if k = 2 then 2 else ℵ₀",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-9dd77bdf4cd571763e3ef493a845c0cd424bbb6a",
+  "reading": {
+    "en": {
+      "contribution": "The calculation yields 1, 2 and ℵ₀ for k = 1, k = 2 and k ≥ 3. In the last case a finite family of translates of the first difference set cannot cover ℤ.",
+      "credit": "Mohammad Hadi Hooshmand posed the calculation in Problem 3.24(i) and gave the first two values in Lemma 3.23(b), using Lemma 3.21 for squares.",
+      "motivation": "The lower subindex gives the smallest size of an inclusion-maximal packing by disjoint translates of the nonnegative kth powers.",
+      "statement": "Determine the lower subindex of $A(k)=\\{m^k:m\\in\\mathbb{Z},\\ m\\ge 0\\}$ in the additive group $\\mathbb{Z}$ for every integer $k\\ge 1$. Show that the value is\n\n$$\n|\\mathbb{Z}:A(k)|^- =\n\\begin{cases}\n1 & k=1,\\\\\n2 & k=2,\\\\\n\\aleph_0 & k\\ge 3.\n\\end{cases}\n$$",
+      "title": "Hooshmand’s Problem 3.24(i) on the lower subindex of the set of kth powers"
+    },
+    "zh": {
+      "contribution": "当 k = 1、k = 2 和 k ≥ 3 时，下子指数依次为 1、2 和 ℵ₀。最后一类中，一阶差集的有限个平移无法覆盖整数。",
+      "credit": "Mohammad Hadi Hooshmand 在问题 3.24(i) 提出这一计算，并在引理 3.23(b) 给出前两个值，其中平方情形用到引理 3.21。",
+      "motivation": "下子指数给出非负整数固定次幂集的两两不交平移族在按包含关系极大时的最小基数。",
+      "statement": "对每个整数 $k\\ge 1$，求 $A(k)=\\{m^k:m\\in\\mathbb{Z},\\ m\\ge 0\\}$ 在整数加法群 $\\mathbb{Z}$ 中的下子指数。证明其值为\n\n$$\n|\\mathbb{Z}:A(k)|^- =\n\\begin{cases}\n1 & k=1,\\\\\n2 & k=2,\\\\\n\\aleph_0 & k\\ge 3.\n\\end{cases}\n$$",
+      "title": "Hooshmand 问题 3.24(i) 中非负整数的固定次幂集的下子指数"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-085419-5621-Hooshmand324iPowerLowerSubindex",
+  "review_scope": {
+    "boundary_cases": "The proof uses a singleton for k = 1 and the maximal packing {0,2} for k = 2. The final branch covers every exponent k ≥ 3. The source includes zero in A(2).",
+    "correspondence": {
+      "conclusion": "For k = 1 the lower subindex is 1, for k = 2 it is 2, and for k ≥ 3 it is ℵ₀.",
+      "correspondence": "The target uses the range of ℕ in ℤ to define the powers, injective addition on the subtypes for directness, and every direct superset for maximality. Swapping the coordinates in the additive product identifies the left and right cardinal spectra.",
+      "definitions": "Lemma 3.23 specifies nonnegative integer bases with fixed positive exponent. Section 1 defines directness and inclusion-maximal right subfactors. Section 1.2 defines the lower subindex as the infimum of the cardinal spectrum.",
+      "hypotheses": "The ambient group is (ℤ,+), the exponent k is a positive integer, and zero is included among the bases.",
+      "reviewer": "site-review-M88lnzyGuUn2_UyN_lRLbW8Y1JqOsEUs8dbcnHUMgxg",
+      "scope": "The calculation addresses the lower-subindex clause of Problem 3.24(i). The iterated-difference length, upper subindex, and index stability have distinct targets in the same batch. Parts (ii) and (iii) use fixed-base powers A[k].",
+      "source_statement": "Mohammad Hadi Hooshmand, arXiv:2604.08724v1, §3.1, printed p. 23, Problem 3.24(i), lower subindex of A(k)."
+    },
+    "dependencies": "The frozen target imports Mathlib.SetTheory.Cardinal.Order. The reviewed solution uses the collision criterion direct_iff_no_collision at TrureTuring commit 83f09341cbb0bcc9a12ebf34cc5329ef751faf20 and proves the power-specific estimates in Lean.",
+    "domains": "Power bases are naturals embedded in ℤ. Translations and the ambient group use ℤ. Cardinalities include infinite values.",
+    "nonvacuity": "Each power set contains 0. The proof constructs witnesses in the finite cases and uses Zorn's lemma to obtain an actual maximal packing for the infinite case.",
+    "preparer": "site-publication-9dd77bdf4cd571763e3ef493a845c0cd424bbb6a",
+    "reviewer": "site-review-M88lnzyGuUn2_UyN_lRLbW8Y1JqOsEUs8dbcnHUMgxg",
+    "source_sha256": "327da5121203e0a364f85ce7a3e4d1a323328ca96d491b05b8b08274561eb369",
+    "target_digest": "721d33948ae893483cbfc65ebf91bb021e1543ac1c86df63859c02651e284329"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Mohammad Hadi Hooshmand"
+    ],
+    "locator": "arXiv:2604.08724v1, §3.1, Problem 3.24(i), p. 23, calculation of the lower subindex of A(k).",
+    "path": "README.md",
+    "prior_credit": "Mohammad Hadi Hooshmand posed the lower-subindex calculation in Problem 3.24(i) and computed the values 1 and 2 for k = 1 and k = 2 in Lemma 3.23(b), using Lemma 3.21 for squares.",
+    "revision": "9dd77bdf4cd571763e3ef493a845c0cd424bbb6a",
+    "sha256": "327da5121203e0a364f85ce7a3e4d1a323328ca96d491b05b8b08274561eb369"
+  },
+  "source_digest": "327da5121203e0a364f85ce7a3e4d1a323328ca96d491b05b8b08274561eb369",
+  "sources": {
+    "README.md": {
+      "sha256": "327da5121203e0a364f85ce7a3e4d1a323328ca96d491b05b8b08274561eb369"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.SetTheory.Cardinal.Order\n\nopen Cardinal\n\n/-- The nonnegative integer bases raised to the fixed exponent k. -/\ndef Hooshmand324iLower.powers (k : ℕ) : Set ℤ :=\n  Set.range (fun m : ℕ => (m : ℤ) ^ k)\n\n/-- A right packing is direct addition on the ordered product A × B. -/\ndef Hooshmand324iLower.direct (A B : Set ℤ) : Prop :=\n  Function.Injective (fun p : A × B => (p.1 : ℤ) + (p.2 : ℤ))\n\n/-- A right subfactor is an inclusion-maximal direct right packing. -/\ndef Hooshmand324iLower.rightSubfactor (A B : Set ℤ) : Prop :=\n  direct A B ∧ ∀ C : Set ℤ, B ⊆ C → direct A C → C ⊆ B\n\n/-- The infimum of the cardinalities of all right subfactors. -/\nnoncomputable def Hooshmand324iLower.lowerIndex (A : Set ℤ) : Cardinal :=\n  sInf {c | ∃ B : Set ℤ, rightSubfactor A B ∧ Cardinal.mk B = c}\n\n/-- Hooshmand, arXiv:2604.08724v1, Problem 3.24(i), lower subindex. -/\ndef wishpool_target_prop : Prop :=\n  ∀ k : ℕ, 1 ≤ k →\n    Hooshmand324iLower.lowerIndex (Hooshmand324iLower.powers k) =\n      if k = 1 then 1 else if k = 2 then 2 else ℵ₀\n",
+    "state": "preparing",
+    "target_digest": "721d33948ae893483cbfc65ebf91bb021e1543ac1c86df63859c02651e284329"
+  },
+  "target_id": "proposition"
+}

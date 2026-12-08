@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The proof uses a singleton for k = 1 and the maximal packing {0,2} for k = 2. The final branch covers every exponent k ≥ 3. The source includes zero in A(2).",
+      "clause": "powers",
+      "conclusion": "Coercing ℕ into ℤ gives exactly the prescribed bases and includes zero.",
+      "definitions": "Each fixed positive exponent uses the image of every nonnegative integer base.",
+      "dependencies": "The frozen target imports Mathlib.SetTheory.Cardinal.Order. The reviewed solution uses the collision criterion direct_iff_no_collision at TrureTuring commit 83f09341cbb0bcc9a12ebf34cc5329ef751faf20 and proves the power-specific estimates in Lean.",
+      "hypotheses": "The group is the additive group ℤ and k ≥ 1.",
+      "nonvacuity": "Each power set contains 0. The proof constructs witnesses in the finite cases and uses Zorn's lemma to obtain an actual maximal packing for the infinite case.",
+      "quantifiers": "Every positive k is treated with all nonnegative bases and all subsets of ℤ eligible as translation sets.",
+      "scope_and_credit": "Lower-subindex clause of Hooshmand's Problem 3.24(i), with the k = 1 and k = 2 cases credited to Lemma 3.23(b).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The proof uses a singleton for k = 1 and the maximal packing {0,2} for k = 2. The final branch covers every exponent k ≥ 3. The source includes zero in A(2).",
+      "clause": "directness",
+      "conclusion": "Unique representation as a pair agrees with direct addition in §1.",
+      "definitions": "The addition map is injective on the product of the two set subtypes.",
+      "dependencies": "The frozen target imports Mathlib.SetTheory.Cardinal.Order. The reviewed solution uses the collision criterion direct_iff_no_collision at TrureTuring commit 83f09341cbb0bcc9a12ebf34cc5329ef751faf20 and proves the power-specific estimates in Lean.",
+      "hypotheses": "The group is the additive group ℤ and k ≥ 1.",
+      "nonvacuity": "Each power set contains 0. The proof constructs witnesses in the finite cases and uses Zorn's lemma to obtain an actual maximal packing for the infinite case.",
+      "quantifiers": "Every positive k is treated with all nonnegative bases and all subsets of ℤ eligible as translation sets.",
+      "scope_and_credit": "Lower-subindex clause of Hooshmand's Problem 3.24(i), with the k = 1 and k = 2 cases credited to Lemma 3.23(b).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The proof uses a singleton for k = 1 and the maximal packing {0,2} for k = 2. The final branch covers every exponent k ≥ 3. The source includes zero in A(2).",
+      "clause": "maximality",
+      "conclusion": "Equation (1) expresses the same maximality by directness and covering for nonempty A.",
+      "definitions": "Every direct extension C of B is contained in B.",
+      "dependencies": "The frozen target imports Mathlib.SetTheory.Cardinal.Order. The reviewed solution uses the collision criterion direct_iff_no_collision at TrureTuring commit 83f09341cbb0bcc9a12ebf34cc5329ef751faf20 and proves the power-specific estimates in Lean.",
+      "hypotheses": "The group is the additive group ℤ and k ≥ 1.",
+      "nonvacuity": "Each power set contains 0. The proof constructs witnesses in the finite cases and uses Zorn's lemma to obtain an actual maximal packing for the infinite case.",
+      "quantifiers": "Every positive k is treated with all nonnegative bases and all subsets of ℤ eligible as translation sets.",
+      "scope_and_credit": "Lower-subindex clause of Hooshmand's Problem 3.24(i), with the k = 1 and k = 2 cases credited to Lemma 3.23(b).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The proof uses a singleton for k = 1 and the maximal packing {0,2} for k = 2. The final branch covers every exponent k ≥ 3. The source includes zero in A(2).",
+      "clause": "lower-index",
+      "conclusion": "Section 1.2 gives the lower-index formula at https://arxiv.org/html/2604.08724v1#S1.Ex13.",
+      "definitions": "The cardinal spectrum ranges over all right subfactors and the target takes its infimum.",
+      "dependencies": "The frozen target imports Mathlib.SetTheory.Cardinal.Order. The reviewed solution uses the collision criterion direct_iff_no_collision at TrureTuring commit 83f09341cbb0bcc9a12ebf34cc5329ef751faf20 and proves the power-specific estimates in Lean.",
+      "hypotheses": "The group is the additive group ℤ and k ≥ 1.",
+      "nonvacuity": "Each power set contains 0. The proof constructs witnesses in the finite cases and uses Zorn's lemma to obtain an actual maximal packing for the infinite case.",
+      "quantifiers": "Every positive k is treated with all nonnegative bases and all subsets of ℤ eligible as translation sets.",
+      "scope_and_credit": "Lower-subindex clause of Hooshmand's Problem 3.24(i), with the k = 1 and k = 2 cases credited to Lemma 3.23(b).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The proof uses a singleton for k = 1 and the maximal packing {0,2} for k = 2. The final branch covers every exponent k ≥ 3. The source includes zero in A(2).",
+      "clause": "case-values",
+      "conclusion": "Lemma 3.23(b) supplies k = 1 and k = 2. Problem 3.24(i) asks for the calculation, whose recorded answer is independently verified.",
+      "definitions": "The equality is for every k ≥ 1, with lower values 1, 2 and ℵ₀ in the three exhaustive cases.",
+      "dependencies": "The frozen target imports Mathlib.SetTheory.Cardinal.Order. The reviewed solution uses the collision criterion direct_iff_no_collision at TrureTuring commit 83f09341cbb0bcc9a12ebf34cc5329ef751faf20 and proves the power-specific estimates in Lean.",
+      "hypotheses": "The group is the additive group ℤ and k ≥ 1.",
+      "nonvacuity": "Each power set contains 0. The proof constructs witnesses in the finite cases and uses Zorn's lemma to obtain an actual maximal packing for the infinite case.",
+      "quantifiers": "Every positive k is treated with all nonnegative bases and all subsets of ℤ eligible as translation sets.",
+      "scope_and_credit": "Lower-subindex clause of Hooshmand's Problem 3.24(i), with the k = 1 and k = 2 cases credited to Lemma 3.23(b).",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "b32dbc51ece9a4018e718755c4772f9f8f28b5e0f782963e84a36c0a6b914ce6",
+  "repository": "lean4human/L4H-20261208-085419-5621-Hooshmand324iPowerLowerSubindex",
+  "reviewer_operation": "site-review-M88lnzyGuUn2_UyN_lRLbW8Y1JqOsEUs8dbcnHUMgxg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The v1 text directly asks for the lower subindex in Problem 3.24(i). Lemma 3.23 distinguishes A(k), the set of nonnegative kth powers, from A[k], the set of powers of a fixed base. The source problem, definition of directness and right maximality in §1, and the lower-index infimum in §1.2 account for all the conditions in the frozen lower-subindex target. The three cases exhaust the positive exponents. For higher exponents the proof bounds positive differences below t^6 by 2t^5, rules out finite covers, and obtains an infinite maximal packing of countable size. The adjacent upper-index formula is at S1.Ex12 and the exact lower-index formula is at S1.Ex13.",
+  "source_digest": "327da5121203e0a364f85ce7a3e4d1a323328ca96d491b05b8b08274561eb369",
+  "target_id": "proposition"
+}
