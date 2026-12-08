@@ -9,5 +9,33 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-085419-5621-Hooshmand324iPowerLowerSubindex",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Determine the lower subindex of $A(k)=\\{m^k:m\\in\\mathbb{Z},\\ m\\ge 0\\}$ in the additive group $\\mathbb{Z}$ for every integer $k\\ge 1$. Show that the value is\n\n$$\n|\\mathbb{Z}:A(k)|^- =\n\\begin{cases}\n1 & k=1,\\\\\n2 & k=2,\\\\\n\\aleph_0 & k\\ge 3.\n\\end{cases}\n$$",
+          "title": "Hooshmand’s Problem 3.24(i) on the lower subindex of the set of kth powers",
+          "value": "The formula determines the smallest cardinality of an inclusion-maximal family of disjoint translates of the kth powers. This cardinality is finite for the linear and quadratic power sets and countably infinite for every higher exponent."
+        },
+        "zh": {
+          "statement": "对每个整数 $k\\ge 1$，求 $A(k)=\\{m^k:m\\in\\mathbb{Z},\\ m\\ge 0\\}$ 在整数加法群 $\\mathbb{Z}$ 中的下子指数。证明其值为\n\n$$\n|\\mathbb{Z}:A(k)|^- =\n\\begin{cases}\n1 & k=1,\\\\\n2 & k=2,\\\\\n\\aleph_0 & k\\ge 3.\n\\end{cases}\n$$",
+          "title": "Hooshmand 问题 3.24(i) 中非负整数的固定次幂集的下子指数",
+          "value": "该公式确定固定次幂集的两两不交平移族在按包含关系极大时的最小基数。一次幂集与平方集的这一基数有限，指数至少为三时为可数无限。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Mohammad Hadi Hooshmand"
+        ],
+        "locator": "arXiv:2604.08724v1, §3.1, Problem 3.24(i), p. 23, calculation of the lower subindex of A(k).",
+        "path": "README.md",
+        "prior_credit": "Mohammad Hadi Hooshmand posed the lower-subindex calculation in Problem 3.24(i) and computed the values 1 and 2 for k = 1 and k = 2 in Lemma 3.23(b), using Lemma 3.21 for squares.",
+        "revision": "9dd77bdf4cd571763e3ef493a845c0cd424bbb6a",
+        "sha256": "327da5121203e0a364f85ce7a3e4d1a323328ca96d491b05b8b08274561eb369"
+      },
+      "state": "preparing",
+      "target_digest": "721d33948ae893483cbfc65ebf91bb021e1543ac1c86df63859c02651e284329"
+    }
+  }
 }
